@@ -1,0 +1,227 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Apple Music Design System - Clean, minimal, beautiful */
+
+@layer base {
+  :root {
+    /* Base colors - Pure white background with sophisticated grays */
+    --background: 0 0% 100%;
+    --foreground: 215 25% 8%;
+    
+    /* Card system - Clean white cards with subtle elevation */
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 8%;
+    --card-hover: 0 0% 98%;
+    
+    /* Apple Music signature colors */
+    --music-primary: 340 82% 62%;  /* Apple Music pink */
+    --music-secondary: 14 90% 60%; /* Warm orange accent */
+    --music-gradient-start: 340 82% 62%;
+    --music-gradient-end: 14 90% 60%;
+    
+    /* Interface colors */
+    --primary: 340 82% 62%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 215 20% 96%;
+    --secondary-foreground: 215 25% 15%;
+    
+    /* Muted elements */
+    --muted: 215 20% 96%;
+    --muted-foreground: 215 15% 55%;
+    --muted-hover: 215 20% 92%;
+    
+    /* Accent for highlights */
+    --accent: 340 82% 62%;
+    --accent-foreground: 0 0% 100%;
+    
+    /* Status colors */
+    --destructive: 0 75% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    
+    /* Border and input styling */
+    --border: 215 20% 90%;
+    --input: 215 20% 94%;
+    --ring: 340 82% 62%;
+    
+    /* Shadows for depth */
+    --shadow-soft: 0 2px 8px -2px hsl(215 25% 8% / 0.08);
+    --shadow-medium: 0 4px 16px -4px hsl(215 25% 8% / 0.12);
+    --shadow-strong: 0 8px 32px -8px hsl(215 25% 8% / 0.16);
+    
+    /* Music player specific */
+    --player-background: 0 0% 100%;
+    --player-border: 215 20% 88%;
+    --progress-background: 215 20% 92%;
+    --progress-foreground: 340 82% 62%;
+    
+    /* Gradients */
+    --gradient-music: linear-gradient(135deg, hsl(var(--music-gradient-start)), hsl(var(--music-gradient-end)));
+    --gradient-hero: linear-gradient(135deg, hsl(340 82% 62% / 0.1), hsl(14 90% 60% / 0.1));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(215 20% 98%));
+    
+    --radius: 12px;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+/* Apple Music Animations & Utilities */
+@layer utilities {
+  /* Smooth transitions for Apple-like feel */
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .transition-music {
+    transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  
+  /* Card hover effects */
+  .card-hover {
+    transform: translateY(0);
+    transition: all 0.3s ease;
+  }
+  
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+  }
+  
+  /* Music gradients */
+  .gradient-music {
+    background: var(--gradient-music);
+  }
+  
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  
+  /* Custom shadows */
+  .shadow-music-soft {
+    box-shadow: var(--shadow-soft);
+  }
+  
+  .shadow-music-medium {
+    box-shadow: var(--shadow-medium);
+  }
+  
+  .shadow-music-strong {
+    box-shadow: var(--shadow-strong);
+  }
+  
+  /* Album art specific styles */
+  .album-art {
+    aspect-ratio: 1;
+    border-radius: var(--radius);
+    overflow: hidden;
+    position: relative;
+  }
+  
+  .album-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+  
+  .album-art:hover img {
+    transform: scale(1.05);
+  }
+  
+  /* Progress bar styling */
+  .progress-music {
+    background: hsl(var(--progress-background));
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  
+  .progress-music-fill {
+    background: hsl(var(--progress-foreground));
+    height: 100%;
+    transition: width 0.1s ease;
+    border-radius: 2px;
+  }
+  
+  /* Glass morphism for overlays */
+  .glass {
+    backdrop-filter: blur(20px);
+    background: hsla(0, 0%, 100%, 0.8);
+    border: 1px solid hsla(0, 0%, 100%, 0.2);
+  }
+  
+  /* Scrollbar hiding utility */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
